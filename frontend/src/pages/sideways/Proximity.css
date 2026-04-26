@@ -1,0 +1,60 @@
+.prx-page { display: flex; flex-direction: column; height: 100vh; background: var(--bg); color: var(--text); }
+
+.prx-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px; border-bottom: 1px solid var(--border);
+  background: var(--panel); flex-shrink: 0;
+}
+.prx-header-left { display: flex; align-items: center; gap: 14px; }
+.prx-back  { font-size: 12px; color: var(--muted); text-decoration: none; }
+.prx-back:hover { color: var(--text); }
+.prx-title { font-size: 14px; font-weight: 600; }
+
+.prx-refresh {
+  font-size: 12px; padding: 5px 12px; border-radius: 5px;
+  background: var(--border); color: var(--text); cursor: pointer;
+}
+.prx-refresh:hover:not(:disabled) { background: #475569; }
+.prx-refresh:disabled { opacity: 0.5; cursor: default; }
+
+.prx-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
+
+.prx-legend {
+  display: flex; gap: 12px; margin-bottom: 14px; font-size: 11px;
+}
+
+.prx-error { color: var(--red); margin-bottom: 12px; font-size: 13px; }
+.prx-empty { color: var(--muted); font-size: 13px; margin-top: 24px; }
+
+.prx-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.prx-table th {
+  text-align: left; padding: 7px 12px; font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.prx-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); }
+.prx-table tr:hover td { background: var(--hover); }
+
+.prx-symbol { display: flex; align-items: center; gap: 6px; }
+.prx-sym-link { font-weight: 600; color: var(--text); text-decoration: none; }
+.prx-sym-link:hover { color: var(--blue); }
+.prx-exch { font-size: 10px; color: var(--muted); background: var(--border); padding: 1px 4px; border-radius: 3px; }
+
+.prx-num { font-variant-numeric: tabular-nums; }
+.prx-num.buy  { color: var(--green); }
+.prx-num.sell { color: var(--red); }
+
+/* Row highlight for hot rows */
+.prx-table tr.prx-hot td  { background: rgba(34,197,94,0.05); }
+.prx-table tr.prx-below td { background: rgba(239,68,68,0.05); }
+
+/* Badges */
+.prx-pct {
+  display: inline-block; padding: 2px 7px; border-radius: 4px;
+  font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.prx-pct.prx-hot   { background: rgba(34,197,94,0.15);  color: #22c55e; }
+.prx-pct.prx-warm  { background: rgba(234,179,8,0.15);  color: #eab308; }
+.prx-pct.prx-cold  { background: rgba(148,163,184,0.1); color: var(--muted); }
+.prx-pct.prx-below { background: rgba(239,68,68,0.15);  color: #ef4444; }
+.prx-na { color: var(--muted); }

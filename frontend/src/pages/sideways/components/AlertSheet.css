@@ -1,0 +1,64 @@
+.alert-sheet {
+  flex-shrink: 0;
+  border-top: 1px solid var(--border);
+  background: #141f2e;
+  padding: 8px 16px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.alert-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.copy-all-btn {
+  font-size: 11px;
+  padding: 3px 10px;
+  background: var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  font-weight: 500;
+}
+.copy-all-btn:hover { background: #475569; }
+
+.alert-rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.alert-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.alert-sym {
+  font-weight: 700;
+  min-width: 80px;
+}
+
+.alert-buy { color: var(--green); font-weight: 600; }
+.alert-sell { color: var(--red); font-weight: 600; }
+.alert-sep { color: var(--muted); }
+
+.copy-row-btn {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 0 2px;
+  margin-left: 2px;
+}
+.copy-row-btn:hover { color: var(--text); }

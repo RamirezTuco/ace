@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Database
+backend/*.db
+backend/*.db-shm
+backend/*.db-wal
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.egg-info/
+
+# Frontend build
+frontend/dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+
+# Environment
+.env
+.env.*
+
+# Editor
+.idea/
+*.swp
+
+# Playwright MCP logs
+.playwright-mcp/

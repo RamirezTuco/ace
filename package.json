@@ -1,0 +1,12 @@
+{
+  "name": "stock-screener",
+  "version": "1.0.0",
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "start": "npx concurrently \"cd backend && npm start\" \"cd frontend && npm run dev\"",
+    "dev": "npx concurrently -n backend,frontend -c cyan,green \"cd backend && node --watch server.js\" \"cd frontend && npm run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}

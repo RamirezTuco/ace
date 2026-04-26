@@ -1,0 +1,57 @@
+[
+  {
+    "symbol": "RELIANCE",
+    "exchange": "NSE",
+    "name": "Reliance Industries"
+  },
+  {
+    "symbol": "TCS",
+    "exchange": "NSE",
+    "name": "Tata Consultancy Services"
+  },
+  {
+    "symbol": "INFY",
+    "exchange": "NSE",
+    "name": "Infosys"
+  },
+  {
+    "symbol": "HDFCBANK",
+    "exchange": "NSE",
+    "name": "HDFC Bank"
+  },
+  {
+    "symbol": "ICICIBANK",
+    "exchange": "NSE",
+    "name": "ICICI Bank"
+  },
+  {
+    "symbol": "WIPRO",
+    "exchange": "NSE",
+    "name": "Wipro"
+  },
+  {
+    "symbol": "AXISBANK",
+    "exchange": "NSE",
+    "name": "Axis Bank"
+  },
+  {
+    "symbol": "TATAMOTORS",
+    "exchange": "NSE",
+    "name": "Tata Motors"
+  },
+  {
+    "symbol": "MARUTI",
+    "exchange": "NSE",
+    "name": "Maruti Suzuki"
+  },
+  {
+    "symbol": "SUNPHARMA",
+    "exchange": "NSE",
+    "name": "Sun Pharmaceutical"
+  },
+  {
+    "symbol": "BAJFINANCE",
+    "exchange": "NSE",
+    "name": "Bajaj Finance Limited"
+  }
+]
