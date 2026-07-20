@@ -1,0 +1,81 @@
+.mo-page { display: flex; flex-direction: column; height: 100vh; background: var(--bg); color: var(--text); }
+
+.mo-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px; border-bottom: 1px solid var(--border);
+  background: var(--panel); flex-shrink: 0;
+}
+.mo-header-left  { display: flex; align-items: baseline; gap: 12px; }
+.mo-header-right { display: flex; align-items: center; gap: 12px; }
+.mo-back  { font-size: 12px; color: var(--muted); text-decoration: none; }
+.mo-back:hover { color: var(--text); }
+.mo-title { font-size: 14px; font-weight: 600; }
+.mo-subtitle { font-size: 12px; color: var(--muted); }
+
+.mo-refresh {
+  font-size: 12px; padding: 5px 12px; border-radius: 5px;
+  background: var(--border); color: var(--text); cursor: pointer;
+}
+.mo-refresh:hover:not(:disabled) { background: #475569; }
+.mo-refresh:disabled { opacity: 0.5; cursor: default; }
+.mo-refresh-msg { font-size: 12px; color: var(--muted); }
+
+.mo-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
+
+.mo-legend { display: flex; gap: 10px; margin-bottom: 14px; font-size: 11px; flex-wrap: wrap; align-items: center; }
+.mo-legend-note { color: var(--muted); margin-left: auto; }
+
+.mo-error   { color: var(--red); margin-bottom: 12px; font-size: 13px; }
+.mo-empty   { color: var(--muted); font-size: 13px; margin-top: 24px; }
+.mo-missing { color: var(--muted); font-size: 12px; margin-top: 14px; line-height: 1.5; }
+
+.mo-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.mo-table th {
+  text-align: left; padding: 7px 12px; font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.mo-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); }
+.mo-table tr:hover td { background: var(--hover); }
+
+/* Rows that fell below their 200-DMA are dimmed — momentum no longer confirmed. */
+.mo-table tr.mo-below td { opacity: 0.5; }
+
+.mo-rank { width: 28px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.mo-symbol { display: flex; flex-direction: column; gap: 1px; }
+.mo-sym-link { font-weight: 600; color: var(--text); text-decoration: none; }
+.mo-sym-link:hover { color: var(--blue); }
+.mo-name {
+  font-size: 11px; color: var(--muted);
+  max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.mo-num { font-variant-numeric: tabular-nums; }
+.mo-num.muted { color: var(--muted); }
+
+/* Momentum return badges */
+.mo-pct {
+  display: inline-block; padding: 2px 7px; border-radius: 4px;
+  font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.mo-pct.mo-hot    { background: rgba(34,197,94,0.24);  color: #22c55e; }
+.mo-pct.mo-strong { background: rgba(34,197,94,0.15);  color: #22c55e; }
+.mo-pct.mo-pos    { background: rgba(148,163,184,0.12); color: var(--text); }
+.mo-pct.mo-neg    { background: rgba(239,68,68,0.15);  color: #ef4444; }
+.mo-na { color: var(--muted); }
+
+/* 200-DMA trend pill */
+.mo-trend { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+.mo-trend.above { background: rgba(34,197,94,0.15);  color: #22c55e; }
+.mo-trend.below { background: rgba(239,68,68,0.15);  color: #ef4444; }
+
+/* Remove (×) button */
+.mo-remove-col { width: 28px; text-align: center; }
+.mo-remove {
+  border: none; background: none; cursor: pointer;
+  color: var(--muted); font-size: 16px; line-height: 1; padding: 2px 6px;
+  border-radius: 4px; opacity: 0; transition: opacity 0.12s, color 0.12s, background 0.12s;
+}
+.mo-table tr:hover .mo-remove { opacity: 1; }
+.mo-remove:hover { color: #ef4444; background: rgba(239,68,68,0.12); }

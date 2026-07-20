@@ -1,0 +1,5 @@
+# Python deps for the value strategy's fetch_fundamentals.py
+# Install with:  python3 -m pip install -r requirements.txt
+yfinance
+pandas
+lxml   # REQUIRED — Ticker.get_earnings_dates() silently returns nothing without it

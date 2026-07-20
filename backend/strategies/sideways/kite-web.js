@@ -122,6 +122,7 @@ async function getLoginStatus() {
 async function getAlerts() {
   return withAuth(async (client) => {
     const { data } = await client.get('/oms/alerts');
+    console.log(`[kite-web] getAlerts: ${(data.data || []).length} alerts fetched`);
     return data.data || [];
   });
 }
@@ -139,7 +140,9 @@ async function createAlert(tradingsymbol, exchange, operator, price) {
       type:             'simple',
       rhs_constant:     String(price),
     });
+    console.log(`[kite-web] createAlert: ${tradingsymbol} ${side} ${operator} ${price}`);
     const { data } = await client.post('/oms/alerts', body.toString());
+    console.log(`[kite-web] createAlert response:`, JSON.stringify(data));
     return data.data;
   });
 }
@@ -157,7 +160,9 @@ async function updateAlert(uuid, tradingsymbol, exchange, operator, price) {
       type:              'simple',
       rhs_constant:      String(price),
     });
+    console.log(`[kite-web] updateAlert: uuid=${uuid} ${tradingsymbol} ${side} ${operator} ${price}`);
     const { data } = await client.put(`/oms/alerts/${uuid}`, body.toString());
+    console.log(`[kite-web] updateAlert response:`, JSON.stringify(data));
     return data.data;
   });
 }

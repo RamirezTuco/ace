@@ -26,6 +26,24 @@
   letter-spacing: 0.04em;
 }
 
+.home-refresh {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.home-refresh-btn {
+  font-size: 12px; color: var(--muted); background: none; cursor: pointer;
+  padding: 4px 12px; border-radius: 4px; border: 1px solid var(--border);
+  transition: color 0.1s, border-color 0.1s;
+}
+.home-refresh-btn:hover:not(:disabled) { color: var(--text); border-color: var(--muted); }
+.home-refresh-btn:disabled { opacity: 0.5; cursor: default; }
+.home-refresh-result { font-size: 12px; color: var(--muted); }
+.home-refresh-result.err { color: #f87171; }
+
 .home-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));

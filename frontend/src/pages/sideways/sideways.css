@@ -12,7 +12,14 @@
   transition: color 0.1s, border-color 0.1s;
 }
 .sw-back:hover { color: var(--text); border-color: var(--muted); text-decoration: none; }
+.sw-use-sugg-all {
+  font-size: 12px; color: var(--muted); background: transparent;
+  padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border);
+  cursor: pointer; transition: color 0.1s, border-color 0.1s;
+}
+.sw-use-sugg-all:hover { color: var(--text); border-color: var(--muted); }
 .sw-title { font-size: 15px; font-weight: 600; }
+
 
 .sw-kite-badge { font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 500; }
 .sw-kite-badge.ok  { background: #14532d; color: var(--green); }
@@ -70,6 +77,13 @@
 }
 .chart-alert-save:not(:disabled) { opacity: 1; }
 .chart-alert-save:not(:disabled):hover { filter: brightness(1.15); }
+
+.chart-alert-use-sugg {
+  font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 4px;
+  background: transparent; color: var(--muted); border: 1px solid var(--border);
+  cursor: pointer; transition: color 0.1s, border-color 0.1s;
+}
+.chart-alert-use-sugg:hover { color: var(--text); border-color: var(--muted); }
 
 .chart-alert-clear {
   font-size: 12px; padding: 3px 7px; border-radius: 4px;

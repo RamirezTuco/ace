@@ -99,11 +99,21 @@ export default function Review() {
 
         {error && <div className="rv-error">{error}</div>}
 
-        {syncResult && (
-          <div className="rv-success">
-            Synced {syncResult.synced} alert{syncResult.synced !== 1 ? 's' : ''} to Kite.
-          </div>
-        )}
+        {syncResult && (() => {
+          const errors = syncResult.results?.filter(r => r.action === 'ERROR') ?? [];
+          return (
+            <>
+              <div className="rv-success">
+                Synced {syncResult.synced} alert{syncResult.synced !== 1 ? 's' : ''} to Kite.
+              </div>
+              {errors.length > 0 && (
+                <div className="rv-error">
+                  {errors.map(r => `${r.symbol} ${r.type}: ${r.reason}`).join(' | ')}
+                </div>
+              )}
+            </>
+          );
+        })()}
 
         {rows && (
           <table className="rv-table">

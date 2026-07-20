@@ -108,12 +108,22 @@ function findSupportResistance(candles, lookback = 5) {
   return { support, resistance };
 }
 
-function computeRange(candles) {
-  const window = candles.slice(-252); // ~52 weeks of trading days
-  const closes = window.map(c => c.close).sort((a, b) => a - b);
-  const n = closes.length;
-  const pct = (p) => parseFloat(closes[Math.floor(p * (n - 1))].toFixed(2));
-  return { suggestedBuy: pct(0.15), suggestedSell: pct(0.85) };
+function computeRange(candles, support = [], resistance = []) {
+  function percentileFallback() {
+    const window = candles.slice(-252);
+    const closes = window.map(c => c.close).sort((a, b) => a - b);
+    const n = closes.length;
+    const pct = (p) => Math.round(closes[Math.floor(p * (n - 1))]);
+    return { suggestedBuy: pct(0.15), suggestedSell: pct(0.85) };
+  }
+  if (!support.length || !resistance.length) return percentileFallback();
+  const MIN_SPREAD = 0.05;
+  // Walk from nearest support outward; for each, find the nearest resistance giving ≥5% spread
+  for (const buy of support) {
+    const sell = resistance.find(r => (r - buy) / buy >= MIN_SPREAD);
+    if (sell) return { suggestedBuy: Math.round(buy), suggestedSell: Math.round(sell) };
+  }
+  return percentileFallback();
 }
 
 function computeTechnical(candles) {

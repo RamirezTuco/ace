@@ -103,9 +103,23 @@ export default function Sideways() {
     localStorage.setItem('sw_stock_order', JSON.stringify(newOrder.map(s => s.symbol)));
   }, []);
 
+  const useSuggestedAll = useCallback(async () => {
+    if (!window.confirm('Set My-Buy / My-Sell to suggested values for ALL stocks? This overwrites existing alerts.')) return;
+    try {
+      const { data } = await axios.post(`${API}/alerts/use-suggested`);
+      setAlerts(data.alerts);
+    } catch (e) {
+      console.error('use-suggested-all failed:', e);
+    }
+  }, []);
+
   const removeStock = useCallback(async (symbol) => {
     await axios.delete(`${API}/stocks/${symbol}`);
-    setStocks(prev => prev.filter(s => s.symbol !== symbol));
+    setStocks(prev => {
+      const next = prev.filter(s => s.symbol !== symbol);
+      localStorage.setItem('sw_stock_order', JSON.stringify(next.map(s => s.symbol)));
+      return next;
+    });
     setAlerts(prev => { const n = { ...prev }; delete n[symbol]; return n; });
     if (selected?.symbol === symbol) { setSelected(null); setStockData(null); }
   }, [selected]);
@@ -118,7 +132,9 @@ export default function Sideways() {
           <span className="sw-title">Sideways Screener</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <button className="sw-use-sugg-all" onClick={useSuggestedAll}>Use Suggested (All)</button>
           <Link to="/sideways/proximity" className="sw-back">Proximity →</Link>
+          <Link to="/sideways/signals" className="sw-back">Signals →</Link>
           <Link to="/sideways/review" className="sw-back">Review &amp; Sync →</Link>
           <KiteStatusBadge status={kiteStatus} />
         </div>

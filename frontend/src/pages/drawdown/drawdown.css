@@ -1,0 +1,96 @@
+.dd-page { display: flex; flex-direction: column; height: 100vh; background: var(--bg); color: var(--text); }
+
+.dd-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px; border-bottom: 1px solid var(--border);
+  background: var(--panel); flex-shrink: 0;
+}
+.dd-header-left  { display: flex; align-items: baseline; gap: 12px; }
+.dd-header-right { display: flex; align-items: center; gap: 12px; }
+.dd-back  { font-size: 12px; color: var(--muted); text-decoration: none; }
+.dd-back:hover { color: var(--text); }
+.dd-title { font-size: 14px; font-weight: 600; }
+.dd-subtitle { font-size: 12px; color: var(--muted); }
+
+.dd-refresh {
+  font-size: 12px; padding: 5px 12px; border-radius: 5px;
+  background: var(--border); color: var(--text); cursor: pointer;
+}
+.dd-refresh:hover:not(:disabled) { background: #475569; }
+.dd-refresh:disabled { opacity: 0.5; cursor: default; }
+.dd-refresh-msg { font-size: 12px; color: var(--muted); }
+
+.dd-tabs {
+  display: flex; gap: 4px; padding: 8px 16px; border-bottom: 1px solid var(--border);
+  background: var(--panel); flex-shrink: 0;
+}
+.dd-tab {
+  font-size: 12px; padding: 6px 12px; border-radius: 5px;
+  background: transparent; color: var(--muted); cursor: pointer; border: 1px solid transparent;
+  display: flex; align-items: center; gap: 6px;
+}
+.dd-tab:hover:not(.disabled) { color: var(--text); background: var(--hover); }
+.dd-tab.active { background: var(--border); color: var(--text); }
+.dd-tab.disabled { opacity: 0.45; cursor: default; }
+.dd-soon {
+  font-size: 9px; text-transform: uppercase; letter-spacing: 0.05em;
+  background: var(--border); color: var(--muted); padding: 1px 4px; border-radius: 3px;
+}
+
+.dd-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
+
+.dd-legend { display: flex; gap: 10px; margin-bottom: 14px; font-size: 11px; flex-wrap: wrap; }
+
+.dd-error   { color: var(--red); margin-bottom: 12px; font-size: 13px; }
+.dd-empty   { color: var(--muted); font-size: 13px; margin-top: 24px; }
+.dd-missing { color: var(--muted); font-size: 12px; margin-top: 14px; line-height: 1.5; }
+
+.dd-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.dd-table th {
+  text-align: left; padding: 7px 12px; font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.dd-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); }
+.dd-table tr:hover td { background: var(--hover); }
+
+.dd-rank { width: 28px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.dd-symbol { display: flex; flex-direction: column; gap: 1px; }
+.dd-sym-link { font-weight: 600; color: var(--text); text-decoration: none; }
+.dd-sym-link:hover { color: var(--blue); }
+.dd-name {
+  font-size: 11px; color: var(--muted);
+  max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.dd-num { font-variant-numeric: tabular-nums; }
+.dd-num.peak  { color: var(--green); }
+.dd-num.muted { color: var(--muted); }
+
+/* Row tint by severity of drawdown */
+.dd-table tr.dd-deep   td { background: rgba(34,197,94,0.10); }
+.dd-table tr.dd-strong td { background: rgba(34,197,94,0.05); }
+.dd-table tr.dd-ath    td { background: rgba(239,68,68,0.05); }
+
+/* Badges */
+.dd-pct {
+  display: inline-block; padding: 2px 7px; border-radius: 4px;
+  font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.dd-pct.dd-deep   { background: rgba(34,197,94,0.22);  color: #22c55e; }
+.dd-pct.dd-strong { background: rgba(34,197,94,0.14);  color: #22c55e; }
+.dd-pct.dd-mild   { background: rgba(234,179,8,0.15);  color: #eab308; }
+.dd-pct.dd-near   { background: rgba(148,163,184,0.12); color: var(--muted); }
+.dd-pct.dd-ath    { background: rgba(239,68,68,0.15);  color: #ef4444; }
+.dd-na { color: var(--muted); }
+
+/* Remove (×) button */
+.dd-remove-col { width: 28px; text-align: center; }
+.dd-remove {
+  border: none; background: none; cursor: pointer;
+  color: var(--muted); font-size: 16px; line-height: 1; padding: 2px 6px;
+  border-radius: 4px; opacity: 0; transition: opacity 0.12s, color 0.12s, background 0.12s;
+}
+.dd-table tr:hover .dd-remove { opacity: 1; }
+.dd-remove:hover { color: #ef4444; background: rgba(239,68,68,0.12); }

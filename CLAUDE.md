@@ -16,7 +16,7 @@ npm run dev
 cd backend && node --watch server.js
 
 # Frontend (port 3000, Vite HMR)
-cd frontend && npm run dev
+cd frontend && npm run devnpm
 ```
 
 ### Kill servers

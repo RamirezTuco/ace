@@ -103,6 +103,19 @@ export default function ChartPanel({ data, symbol, savedAlerts, onAlertsChange, 
     setCanSave(false);
   }
 
+  function useSuggested() {
+    const buy  = data?.suggestedBuy;
+    const sell = data?.suggestedSell;
+    if (!buy || !sell) return;
+    buyPriceRef.current  = buy;
+    sellPriceRef.current = sell;
+    setBuyInput(String(buy));
+    setSellInput(String(sell));
+    ensureBuyLine(buy);
+    ensureSellLine(sell);
+    setCanSave(true);
+  }
+
   function clearAlerts() {
     const series = seriesRef.current;
     if (series) {
@@ -321,6 +334,11 @@ export default function ChartPanel({ data, symbol, savedAlerts, onAlertsChange, 
           onKeyDown={e => { if (e.key === 'Enter') e.target.blur(); }}
           onBlur={e => commitSell(e.target.value)}
         />
+        {(data?.suggestedBuy && data?.suggestedSell) && (
+          <button className="chart-alert-use-sugg" onClick={useSuggested} title="Set My-Buy/Sell to suggested values">
+            Use Sugg
+          </button>
+        )}
         <button
           className="chart-alert-save"
           onClick={save}

@@ -32,6 +32,29 @@ db.exec(`
     sell_price REAL,
     updated_at TEXT DEFAULT (datetime('now'))
   );
+
+  -- Membership of stocks in named index baskets (e.g. nifty-next-50).
+  -- Kept separate from the curated sideways stocks watchlist; price history
+  -- is shared via the symbol-keyed prices table above.
+  CREATE TABLE IF NOT EXISTS index_constituents (
+    index_key TEXT NOT NULL,        -- e.g. 'nifty-next-50'
+    symbol    TEXT NOT NULL,
+    exchange  TEXT NOT NULL DEFAULT 'NSE',
+    name      TEXT,
+    PRIMARY KEY (index_key, symbol)
+  );
+
+  -- Per-quarter fundamentals for the value (EPS↑ / P/E↓) screener.
+  -- One row per reported earnings quarter: the quarterly reported EPS and the
+  -- adjusted close on/just-before that earnings date (so historical P/E can be
+  -- reconstructed without the daily prices table). Populated on value/refresh.
+  CREATE TABLE IF NOT EXISTS fundamentals (
+    symbol       TEXT NOT NULL,
+    quarter_date TEXT NOT NULL,   -- YYYY-MM-DD (earnings date)
+    eps          REAL,            -- quarterly reported EPS
+    close        REAL,            -- adj close on/before quarter_date
+    PRIMARY KEY (symbol, quarter_date)
+  );
 `);
 
 // ── Stocks ──────────────────────────────────────────────────────────────────
@@ -64,9 +87,26 @@ const upsertAlert  = db.prepare(
 );
 const deleteAlert  = db.prepare('DELETE FROM alerts WHERE symbol = ?');
 
-// ── Migration from stocks.json ───────────────────────────────────────────────
+// ── Index constituents ───────────────────────────────────────────────────────
+const getConstituents  = db.prepare('SELECT symbol, exchange, name FROM index_constituents WHERE index_key = ? ORDER BY rowid');
+const countConstituents = db.prepare('SELECT COUNT(*) AS n FROM index_constituents WHERE index_key = ?');
+const insertConstituent = db.prepare('INSERT OR IGNORE INTO index_constituents (index_key, symbol, exchange, name) VALUES (?, ?, ?, ?)');
+const updateConstituentName = db.prepare('UPDATE index_constituents SET name = ? WHERE index_key = ? AND symbol = ?');
+const deleteConstituent = db.prepare('DELETE FROM index_constituents WHERE index_key = ? AND symbol = ?');
+
+// ── Fundamentals (value screener) ──────────────────────────────────────────────
+const getFundamentals      = db.prepare('SELECT quarter_date AS date, eps, close FROM fundamentals WHERE symbol = ? ORDER BY quarter_date');
+const countFundamentals    = db.prepare('SELECT COUNT(*) AS n FROM fundamentals WHERE symbol = ?');
+const getLastFundamentalDate = db.prepare('SELECT MAX(quarter_date) AS d FROM fundamentals WHERE symbol = ?');
+const _insertFundamental   = db.prepare('INSERT OR REPLACE INTO fundamentals (symbol, quarter_date, eps, close) VALUES (?, ?, ?, ?)');
+const insertFundamentals   = db.transaction((symbol, quarters) => {
+  for (const q of quarters) _insertFundamental.run(symbol, q.date, q.eps, q.close);
+});
+
+// ── Migration from stocks.json (only on empty table) ────────────────────────
 const STOCKS_JSON = path.join(__dirname, 'stocks.json');
-if (fs.existsSync(STOCKS_JSON)) {
+const { count: stockCount } = db.prepare('SELECT COUNT(*) AS count FROM stocks').get();
+if (stockCount === 0 && fs.existsSync(STOCKS_JSON)) {
   const list = JSON.parse(fs.readFileSync(STOCKS_JSON, 'utf8'));
   const migrate = db.transaction(() => {
     for (const s of list) insertStock.run(s.symbol, s.exchange || 'NSE', s.name || s.symbol);
@@ -79,4 +119,6 @@ module.exports = {
   getAllStocks, getStock, insertStock, updateName, deleteStock,
   getLastDate, getPrices, insertPrices, countPrices,
   getAllAlerts, getAlert, upsertAlert, deleteAlert,
+  getConstituents, countConstituents, insertConstituent, updateConstituentName, deleteConstituent,
+  getFundamentals, countFundamentals, getLastFundamentalDate, insertFundamentals,
 };
